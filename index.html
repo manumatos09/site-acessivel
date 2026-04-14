@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Site de Acessibilidade</title>
+
+<style>
+body {
+  font-family: Arial;
+  font-size: 18px;
+}
+
+.alto-contraste {
+  background: black;
+  color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Projeto de Acessibilidade</h1>
+
+<p id="texto">
+Este site ajuda pessoas com dificuldades de acesso digital.
+</p>
+
+<button onclick="aumentarFonte()">Aumentar Fonte</button>
+<button onclick="contraste()">Alto Contraste</button>
+<button onclick="lerTexto()">Ouvir Texto</button>
+
+<script>
+function aumentarFonte() {
+  document.body.style.fontSize = "24px";
+}
+
+function contraste() {
+  document.body.classList.toggle("alto-contraste");
+}
+
+function lerTexto() {
+  let texto = document.getElementById("texto").innerText;
+  let fala = new SpeechSynthesisUtterance(texto);
+  speechSynthesis.speak(fala);
+}
+</script>
+
+</body>
+</html>
